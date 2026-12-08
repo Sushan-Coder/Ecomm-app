@@ -45,15 +45,11 @@ def create_app(config):
 
     @app.route('/database-check')
     def database_check():
-        from sqlalchemy import text
-
-        result = db.session.execute(
-         text("SELECT current_database(), current_schema()")
-        ).fetchone()
-
-        return {
-        "database": result[0],
-        "schema": result[1]
-      }
+         return {
+           "database_uri": db.engine.url.render_as_string(
+            hide_password=True
+         ),
+         "database_dialect": db.engine.dialect.name
+    }
 
     return app
