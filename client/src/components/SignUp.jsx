@@ -1,7 +1,10 @@
+
 import React,{useState} from "react"
 import {Form, Button, Alert} from 'react-bootstrap'
 import {Link} from 'react-router-dom'
 import {useForm} from 'react-hook-form'
+
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 const SignUp = ()=>{
     
@@ -26,7 +29,7 @@ const SignUp = ()=>{
             body:JSON.stringify(body)
         }
 
-        fetch('/auth/signup', requestOptions)
+        fetch(`${API_URL}/auth/signup`, requestOptions)
         .then(res=>res.json())
         .then(
            data=>{

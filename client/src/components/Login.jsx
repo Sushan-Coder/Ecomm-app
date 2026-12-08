@@ -1,9 +1,12 @@
+
 import React,{useState}from "react"
 import {Form, Button} from 'react-bootstrap'
 import {Link} from 'react-router-dom'
 import {useForm} from 'react-hook-form'
 import {login} from '../auth'
 import {useNavigate} from 'react-router-dom'
+
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 const LoginPage=()=>{
 
@@ -23,7 +26,7 @@ const LoginPage=()=>{
             body: JSON.stringify(data)
         }
 
-        fetch('/auth/login', requestOptions)
+        fetch(`${API_URL}/auth/login`, requestOptions)
         .then(res=>res.json())
         .then(data=>{
             console.log(data.access_token)

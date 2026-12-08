@@ -1,6 +1,9 @@
+
 import React from "react"
 import {Form, Button} from 'react-bootstrap'
 import {useForm} from 'react-hook-form'
+
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 const CreateRecipePage=()=>{
 
@@ -21,7 +24,7 @@ const CreateRecipePage=()=>{
             body: JSON.stringify(data)
         }
 
-        fetch('/recipe/recipes', requestOptions)
+        fetch(`${API_URL}/recipe/recipes`, requestOptions)
         .then(res=>res.json())
         .then(data=>reset())
         .catch(err=>console.log(err))
