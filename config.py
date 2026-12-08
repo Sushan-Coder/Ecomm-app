@@ -13,8 +13,8 @@ class DevConfig(Config):
 
 class ProdConfig(Config):
     SQLALCHEMY_DATABASE_URI="sqlite:///"+os.path.join(BASE_DIR, 'dev.db')
-    DEBUG=config('DEBUG')
-    SQLALCHEMY_ECHO=config('ECHO')
+    DEBUG=config('DEBUG', default=False, cast=bool)
+    SQLALCHEMY_ECHO=config('ECHO', default=False, cast=bool)
     SQLALCHEMY_TRACK_MODIFICATIONS=config('SQLALCHEMY_TRACK_MODIFICATIONS')
 
 class TestConfig(Config):
