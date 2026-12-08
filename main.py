@@ -43,4 +43,17 @@ def create_app(config):
             "user": User
         }
 
+    @app.route('/database-check')
+    def database_check():
+        from sqlalchemy import text
+
+        result = db.session.execute(
+         text("SELECT current_database(), current_schema()")
+        ).fetchone()
+
+        return {
+        "database": result[0],
+        "schema": result[1]
+      }
+
     return app
